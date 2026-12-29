@@ -3,626 +3,931 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>GRiBiTE | Crunch Into Happiness</title>
-
+    <meta name="description" content="Meet GRiBiTE Banana Chips — three flavour-packed favourites with a satisfying crunch. Explore Peri Peri, Salt & Pepper and Mint Pudina.">
+    <meta name="theme-color" content="#071b16">
+    <meta name="keywords" content="GRiBiTE, banana chips, Peri Peri banana chips, Salt and Pepper banana chips, Mint Pudina banana chips">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%23071b16%27/%3E%3Ctext x=%2732%27 y=%2743%27 font-size=%2730%27 font-family=%27Arial%27 font-weight=%27900%27 text-anchor=%27middle%27 fill=%27%23e4b65d%27%3EG%3C/text%3E%3C/svg%3E">
+    <title>GRiBiTE | Three Flavours. One Serious Crunch.</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        :root {
+            --ink: #101714;
+            --night: #071b16;
+            --night-2: #0c2820;
+            --night-3: #14362b;
+            --cream: #f3f0e8;
+            --paper: #fbfaf6;
+            --muted: #aebbb2;
+            --muted-dark: #6e7771;
+            --gold: #e4b65d;
+            --red: #e6533e;
+            --green: #477d52;
+            --line-dark: rgba(255,255,255,.12);
+            --line-light: #e6e1d6;
+            --shadow: 0 22px 60px rgba(0,0,0,.18);
         }
 
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        .skip-link { position: fixed; z-index: 300; top: 10px; left: 10px; transform: translateY(-150%); padding: 11px 15px; border-radius: 8px; background: var(--gold); color: #142018; font-weight: 800; text-decoration: none; }
+        .skip-link:focus { transform: translateY(0); }
+        html { scroll-behavior: smooth; scroll-padding-top: 92px; }
         body {
-            font-family: Arial, sans-serif;
-            background: #fffaf0;
-            color: #292319;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+            background: var(--night);
+            color: #f8f6ef;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        img { max-width: 100%; display: block; }
+        a { color: inherit; }
+        button, select { font: inherit; }
+        button, a { -webkit-tap-highlight-color: transparent; }
+        .container { width: min(1180px, calc(100% - 48px)); margin-inline: auto; }
+
+        .announcement {
+            min-height: 32px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 7px 16px;
+            background: var(--gold);
+            color: #182119;
+            text-align: center;
+            font-size: 10px;
+            font-weight: 850;
+            letter-spacing: .18em;
+            text-transform: uppercase;
         }
 
-        header {
-            background: #fff;
-            padding: 20px 7%;
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(5, 20, 16, .94);
+            border-bottom: 1px solid var(--line-dark);
+            backdrop-filter: blur(16px);
+        }
+        .header-inner {
+            min-height: 78px;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            border-bottom: 1px solid #eee4d0;
+            gap: 24px;
         }
-
         .logo {
-            font-size: 30px;
-            font-weight: 900;
-            color: #e94d19;
-            letter-spacing: -1px;
-        }
-
-        .logo span {
-            color: #f2b900;
-        }
-
-        nav a {
-            color: #292319;
+            display: inline-flex;
+            align-items: flex-start;
             text-decoration: none;
-            margin-left: 22px;
-            font-size: 14px;
-            font-weight: bold;
+            flex-shrink: 0;
+            color: #fff;
+            font-family: "Arial Black", Impact, Inter, sans-serif;
+            font-size: 32px;
+            font-weight: 1000;
+            letter-spacing: -2.5px;
+            line-height: 1;
+            -webkit-text-stroke: 1px #111815;
+            text-shadow: 2px 3px 0 #111815, -1px -1px 0 #111815, 1px -1px 0 #111815, -1px 1px 0 #111815;
+        }
+        .logo sup {
+            margin: 0 0 0 4px;
+            color: var(--gold);
+            font: 800 11px/1 Arial, sans-serif;
+            letter-spacing: 0;
+            -webkit-text-stroke: 0;
+            text-shadow: none;
+        }
+        .nav-links { display: flex; align-items: center; gap: clamp(20px, 3vw, 38px); }
+        .nav-links a {
+            color: #e7ece6;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+            transition: color .2s ease;
+        }
+        .nav-links a:hover { color: var(--gold); }
+        .nav-links .cart-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            padding: 10px 14px;
+            border: 1px solid var(--line-dark);
+            border-radius: 999px;
+            background: rgba(255,255,255,.045);
+        }
+        .cart-count {
+            display: inline-grid;
+            place-items: center;
+            min-width: 21px;
+            height: 21px;
+            padding-inline: 5px;
+            border-radius: 50px;
+            background: var(--gold);
+            color: #172018;
+            font-size: 11px;
+            font-weight: 900;
+        }
+        .menu-toggle {
+            display: none;
+            width: 42px;
+            height: 42px;
+            border: 1px solid var(--line-dark);
+            border-radius: 12px;
+            background: rgba(255,255,255,.06);
+            color: #fff;
+            cursor: pointer;
+            font-size: 20px;
         }
 
         .hero {
-            background: linear-gradient(120deg, #fff0b7, #ffdc65);
-            padding: 75px 7%;
+            position: relative;
+            overflow: hidden;
+            isolation: isolate;
+            background:
+                radial-gradient(ellipse at 76% 45%, rgba(31, 92, 67, .38), transparent 36%),
+                linear-gradient(112deg, #061711 0%, #08231b 58%, #071b16 100%);
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            width: 560px;
+            height: 560px;
+            right: -230px;
+            top: -260px;
+            border: 1px solid rgba(228,182,93,.12);
+            border-radius: 50%;
+            box-shadow: 0 0 0 48px rgba(228,182,93,.025), 0 0 0 96px rgba(228,182,93,.02);
+        }
+        .hero-inner {
+            min-height: 650px;
+            padding-block: 62px 70px;
+            display: grid;
+            grid-template-columns: .91fr 1.09fr;
+            align-items: center;
+            gap: clamp(34px, 5vw, 74px);
+        }
+        .hero-copy { position: relative; z-index: 2; padding-block: 12px; }
+        .eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--gold);
+            font-size: 10px;
+            font-weight: 850;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+        }
+        .eyebrow::before { content: ""; width: 26px; height: 1px; background: var(--gold); }
+        .hero h1 {
+            max-width: 610px;
+            margin: 22px 0 19px;
+            color: #faf8f0;
+            font-size: clamp(44px, 5.6vw, 76px);
+            font-weight: 900;
+            letter-spacing: -.065em;
+            line-height: .99;
+        }
+        .hero h1 span {
+            display: block;
+            color: var(--gold);
+        }
+        .hero-copy > p {
+            max-width: 490px;
+            color: #c0cbc2;
+            font-size: 15px;
+            line-height: 1.85;
+        }
+        .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 13px; margin-top: 30px; }
+        .btn {
+            min-height: 49px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 0 21px;
+            border: 1px solid transparent;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 900;
+            letter-spacing: .09em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: transform .2s ease, background .2s ease, border-color .2s ease;
+        }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: var(--red); color: #fff; box-shadow: 0 10px 28px rgba(230,83,62,.22); }
+        .btn-primary:hover { background: #f0644d; }
+        .btn-secondary { color: #f8f6ef; border-color: rgba(255,255,255,.24); background: rgba(255,255,255,.035); }
+        .btn-secondary:hover { border-color: var(--gold); }
+        .hero-meta { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 28px; color: #aab8ae; font-size: 11px; font-weight: 650; }
+        .hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+        .meta-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--gold); }
+        .hero-visual-wrap {
+            position: relative;
+            min-width: 0;
+            /* Let the product photograph breathe beyond the old card frame. */
+            margin-inline: -4%;
+            filter: drop-shadow(0 28px 38px rgba(0,0,0,.22));
+        }
+        .hero-visual {
+            position: relative;
+            aspect-ratio: 720 / 760;
+            background: transparent;
+        }
+        .hero-visual img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: center;
+            /* Softly fade the photo edges into the deep-green hero background. */
+            -webkit-mask-image: radial-gradient(ellipse 76% 75% at 50% 50%, #000 67%, transparent 100%);
+            mask-image: radial-gradient(ellipse 76% 75% at 50% 50%, #000 67%, transparent 100%);
+        }
+
+        .promise-strip { background: #0c251d; border-block: 1px solid rgba(255,255,255,.08); }
+        .promise-inner { min-height: 82px; display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; }
+        .promise-item { display: flex; justify-content: center; align-items: center; gap: 12px; min-height: 42px; padding-inline: 12px; color: #e6ece5; font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+        .promise-item + .promise-item { border-left: 1px solid var(--line-dark); }
+        .promise-icon { color: var(--gold); font-size: 19px; line-height: 1; }
+
+        .products-section { padding: 94px 0 100px; background: var(--cream); color: var(--ink); }
+        .section-heading { display: flex; justify-content: space-between; align-items: end; gap: 30px; margin-bottom: 36px; }
+        .section-heading .eyebrow { color: #a16a22; }
+        .section-heading .eyebrow::before { background: #a16a22; }
+        .section-heading h2 { margin-top: 12px; font-size: clamp(34px, 4.3vw, 54px); line-height: 1; letter-spacing: -.055em; font-weight: 900; }
+        .section-heading h2 span { color: #a36d28; }
+        .section-heading p { max-width: 365px; color: #67716a; font-size: 13px; line-height: 1.8; }
+        .product-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 17px; }
+        .product-card {
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+            border: 1px solid #e4dfd4;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow: 0 9px 28px rgba(29,34,27,.055);
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .product-card:hover, .product-card:focus-within { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(29,34,27,.11); }
+        .product-media img { transition: transform .45s ease; }
+        .product-card:hover .product-media img { transform: scale(1.035); }
+        .product-media {
+            position: relative;
+            height: 300px;
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+            background: #fff;
+            border-bottom: 1px solid #f0ede6;
+        }
+        .product-media img { width: 100%; height: 100%; padding: 8px; object-fit: contain; }
+        .product-card.family-card .product-media { background: radial-gradient(ellipse at 50% 52%, #17412e 0%, #0a2419 72%); }
+        .product-card.family-card .product-media img { width: 100%; height: 100%; padding: 7px 12px; object-fit: contain; object-position: center; }
+        .flavour-tag {
+            position: absolute;
+            left: 14px;
+            top: 14px;
+            z-index: 1;
+            padding: 6px 9px;
+            border-radius: 99px;
+            background: rgba(14,20,16,.86);
+            color: #fff;
+            font-size: 8px;
+            font-weight: 900;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+        }
+        .product-info { flex: 1; display: flex; flex-direction: column; padding: 19px 18px 18px; }
+        .product-kicker { margin-bottom: 6px; color: #9b762f; font-size: 9px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+        .product-info h3 { color: #18211b; font-size: 19px; line-height: 1.15; letter-spacing: -.035em; }
+        .product-info p { min-height: 43px; margin-top: 9px; color: #68716b; font-size: 12px; line-height: 1.65; }
+        .price-row { display: flex; align-items: baseline; gap: 8px; margin-top: 16px; color: #121a15; }
+        .price { font-size: 25px; font-weight: 950; letter-spacing: -.05em; }
+        .price-note { color: #858b85; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+        .add-button {
+            width: 100%;
+            min-height: 43px;
+            margin-top: 16px;
+            border: 0;
+            border-radius: 7px;
+            background: #14231b;
+            color: #fff;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: background .2s ease, transform .2s ease;
+        }
+        .add-button:hover { background: #2b563d; transform: translateY(-1px); }
+        .selected-quantity {
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 35px;
-            flex-wrap: wrap;
+            gap: 10px;
+            min-height: 36px;
+            margin-top: 13px;
+            color: #344239;
+            font-size: 11px;
+            font-weight: 800;
         }
-
-        .hero-text {
-            flex: 1 1 300px;
+        .selected-quantity[hidden] { display: none; }
+        .quantity-controls { display: inline-flex; align-items: center; gap: 9px; }
+        .quantity-controls button {
+            width: 29px; height: 29px;
+            border: 1px solid #d8d2c5; border-radius: 7px;
+            background: #f6f4ee; color: #18231c;
+            font-size: 18px; font-weight: 800; cursor: pointer;
         }
-
-        .tag {
-            color: #d64b17;
-            font-weight: bold;
-            letter-spacing: 3px;
-            font-size: 12px;
+        .quantity-controls button:hover { background: #e9e4d8; }
+        .quantity-number { min-width: 14px; text-align: center; color: #18231c; font-size: 13px; font-weight: 900; }
+        .bulk-section { padding: 72px 0; background: #f3f0e8; color: #101714; }
+        .bulk-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px; padding: clamp(24px,4vw,42px); border: 1px solid #ded8ca; border-radius: 16px; background: #fff; box-shadow: 0 12px 34px rgba(29,34,27,.06); }
+        .bulk-panel h2 { margin-top: 8px; font-size: clamp(25px,3.5vw,38px); letter-spacing: -.045em; line-height: 1.08; }
+        .bulk-panel p { max-width: 610px; margin-top: 10px; color: #68716b; font-size: 13px; line-height: 1.75; }
+        .bulk-button { white-space: nowrap; background: #173b2b; color: #fff; }
+        .bulk-button:hover { background: #285b40; }
+        .flavour-select-label { display: block; margin-top: 12px; color: #66716a; font-size: 10px; font-weight: 800; }
+        .flavour-select-wrap { position: relative; margin-top: 7px; }
+        .flavour-select-wrap::after { content: "⌄"; position: absolute; right: 14px; top: 50%; transform: translateY(-58%); color: #e9c477; font-size: 20px; pointer-events: none; }
+        .flavour-select {
+            appearance: none; -webkit-appearance: none;
+            width: 100%; min-height: 46px;
+            padding: 0 42px 0 14px;
+            border: 1px solid rgba(228,182,93,.48);
+            border-radius: 11px;
+            background: linear-gradient(135deg, #15392d, #0e2b22);
+            color: #f7f1e5;
+            font-family: inherit; font-size: 13px; font-weight: 750;
+            letter-spacing: .01em; cursor: pointer;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 5px 14px rgba(14,35,26,.08);
+            transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
         }
+        .flavour-select:hover { border-color: #e9c477; box-shadow: 0 7px 18px rgba(14,35,26,.13); }
+        .flavour-select:focus-visible { outline: 3px solid rgba(228,182,93,.38); outline-offset: 3px; }
+        .flavour-select option { background: #102b21; color: #f7f1e5; font-weight: 650; }
 
-        h1 {
-            font-size: clamp(42px, 6vw, 76px);
-            line-height: 1.05;
-            margin: 18px 0;
-            font-weight: 900;
-        }
+        .floating-order { position: fixed; right: max(22px, env(safe-area-inset-right)); bottom: max(82px, calc(22px + env(safe-area-inset-bottom))); z-index: 95; display: inline-flex; align-items: center; gap: 10px; min-height: 54px; padding: 0 19px 0 15px; border: 1px solid rgba(255,239,201,.55); border-radius: 999px; background: linear-gradient(135deg,#f0c96f,#dca94b); color: #14251b; box-shadow: 0 12px 32px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.45); text-decoration: none; font-size: 11px; font-weight: 950; letter-spacing: .09em; opacity: 0; visibility: hidden; transform: translateY(12px) scale(.96); transition: opacity .24s ease, visibility .24s ease, transform .24s ease, box-shadow .2s ease; }
+        .floating-order.visible { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+        .floating-order:hover { box-shadow: 0 16px 38px rgba(0,0,0,.34), inset 0 1px 0 rgba(255,255,255,.5); transform: translateY(-2px); }
+        .floating-order-icon { width: 31px; height: 31px; display: grid; place-items: center; border-radius: 50%; background: #173b2d; color: #f5d58f; font-size: 16px; }
+        .floating-order-count { min-width: 21px; height: 21px; display: inline-grid; place-items: center; padding: 0 6px; border-radius: 99px; background: #173b2d; color: #fff; font-size: 10px; letter-spacing: 0; }
 
-        h1 span {
-            color: #e94d19;
-        }
-
-        .hero p {
-            line-height: 1.8;
-            color: #594c37;
-            max-width: 470px;
-        }
-
-        .button {
-            display: inline-block;
-            margin-top: 25px;
-            background: #e94d19;
-            color: white;
-            text-decoration: none;
-            padding: 15px 25px;
-            border-radius: 30px;
-            font-weight: bold;
-            border: none;
-            cursor: pointer;
-        }
-
-        .hero-art {
-            flex: 1 1 260px;
-            text-align: center;
-            font-size: clamp(100px, 18vw, 190px);
-            background: rgba(255,255,255,0.45);
-            border-radius: 50%;
-            padding: 35px 10px;
-        }
-
-        .features {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 18px;
-            padding: 25px 5%;
-            background: #fff;
-        }
-
-        .features div {
-            font-size: 13px;
-            font-weight: bold;
-            padding: 10px 16px;
-        }
-
-        .products {
-            padding: 70px 7%;
-            text-align: center;
-        }
-
-        .section-label {
-            color: #e94d19;
-            letter-spacing: 3px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        h2 {
-            font-size: clamp(30px, 4vw, 44px);
-            margin: 12px 0;
-        }
-
-        .section-intro {
-            color: #766b59;
-            line-height: 1.7;
-            margin-bottom: 35px;
-        }
-
-        .product-grid {
+        .cart-section { padding: 82px 0; background: #0a2019; }
+        .cart-panel {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 24px;
-            text-align: left;
-        }
-
-        .product-card {
-            background: white;
-            border: 1px solid #eee5d6;
-            border-radius: 18px;
-            overflow: hidden;
-            transition: transform 0.2s;
-        }
-
-        .product-card:hover {
-            transform: translateY(-5px);
-        }
-
-        .product-art {
-            min-height: 180px;
-            display: flex;
-            justify-content: center;
+            grid-template-columns: 1fr auto;
+            gap: 28px;
             align-items: center;
-            font-size: 78px;
+            padding: clamp(23px, 4vw, 42px);
+            border: 1px solid rgba(228,182,93,.28);
+            border-radius: 18px;
+            background: linear-gradient(135deg, #102b21, #0c211a);
+            box-shadow: var(--shadow);
         }
+        .cart-heading-row { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 8px; }
+        .cart-heading { display: flex; align-items: center; gap: 13px; }
+        .clear-cart-button { border: 1px solid rgba(230,83,62,.45); border-radius: 8px; padding: 9px 12px; background: rgba(230,83,62,.09); color: #ff9a8b; font-size: 10px; font-weight: 850; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; transition: background .2s ease, opacity .2s ease; }
+        .clear-cart-button:hover:not(:disabled) { background: rgba(230,83,62,.2); }
+        .clear-cart-button:disabled { opacity: .35; cursor: not-allowed; }
+        .empty-cart { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 18px; border: 1px dashed rgba(255,255,255,.18); border-radius: 10px; color: #aebbb2; }
+        .empty-cart a { color: var(--gold); font-weight: 800; text-decoration: none; white-space: nowrap; }
+        .cart-heading-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(228,182,93,.13); color: var(--gold); font-size: 19px; }
+        .cart-heading h2 { font-size: 25px; letter-spacing: -.04em; }
+        .cart-subtitle { margin: 8px 0 20px 55px; color: #afbeb4; font-size: 12px; }
+        #cart-items { display: grid; gap: 9px; color: #b8c4bb; font-size: 12px; }
+        .empty-cart { padding: 15px 16px; border: 1px dashed rgba(255,255,255,.18); border-radius: 10px; color: #aebbb2; }
+        .cart-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 14px; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; background: rgba(255,255,255,.045); }
+        .cart-item-name { color: #f3f2eb; font-weight: 700; }
+        .cart-item-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .cart-item-controls button { width: 29px; height: 29px; border: 1px solid rgba(228,182,93,.38); border-radius: 7px; background: rgba(228,182,93,.1); color: #f2d18f; font-size: 17px; cursor: pointer; }
+        .cart-item-controls button:hover { background: rgba(228,182,93,.22); }
+        .cart-total-wrap { min-width: 210px; padding-left: 25px; border-left: 1px solid var(--line-dark); }
+        .cart-total-label { color: #aab8ae; font-size: 10px; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+        .cart-total { margin-top: 4px; color: #fff; font-size: 35px; font-weight: 950; letter-spacing: -.06em; }
+        .whatsapp-button { width: 100%; margin-top: 17px; background: #218653; color: white; }
+        .whatsapp-button:hover { background: #279b61; }
+        .cart-note { margin-top: 10px; color: #90a196; font-size: 9px; line-height: 1.55; }
 
-        .peri { background: #ffe1d7; }
-        .salt { background: #fff0b7; }
-        .mint { background: #dff1d7; }
-        .family { background: #f9e3bd; }
+        .story-section { padding: 88px 0; background: var(--cream); color: var(--ink); }
+        .story-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(35px, 7vw, 100px); align-items: start; }
+        .story-section .eyebrow { color: #9b6c2e; }
+        .story-section .eyebrow::before { background: #9b6c2e; }
+        .story-section h2 { margin-top: 15px; font-size: clamp(37px, 5vw, 58px); line-height: .99; letter-spacing: -.06em; }
+        .story-section h2 span { color: #42734d; }
+        .story-copy { padding-top: 5px; }
+        .story-copy p { color: #5e6961; font-size: 14px; line-height: 1.9; }
+        .story-copy p + p { margin-top: 13px; }
+        .story-signoff { display: inline-flex; align-items: center; gap: 10px; margin-top: 22px; color: #203a2a; font-size: 10px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+        .story-signoff::before { content: ""; width: 28px; height: 2px; background: var(--gold); }
 
-        .product-info {
-            padding: 20px;
+        .site-footer { padding: 34px 0 25px; background: #050f0c; color: #dce4dd; }
+        .footer-main { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-bottom: 24px; }
+        .footer-brand p { margin-top: 9px; color: #97a69b; font-size: 11px; }
+        .footer-contact { text-align: right; }
+        .footer-contact p { color: #9eada2; font-size: 10px; }
+        .footer-contact a { display: inline-block; margin-top: 5px; color: var(--gold); font-size: 13px; font-weight: 800; text-decoration: none; }
+        .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; border-top: 1px solid var(--line-dark); color: #7f8e83; font-size: 10px; }
+        .footer-bottom a { color: #9dab9f; text-decoration: none; }
+        .footer-bottom strong { color: #d9bd7b; font-weight: 750; }
+        .creator-credit { margin-top: 14px; color: #9eada2; font-size: 10px; }
+        .creator-credit strong { color: #e8c477; font-weight: 800; }
+        .back-top-fab { position: fixed; right: 22px; bottom: 22px; z-index: 90; width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid rgba(228,182,93,.42); border-radius: 50%; background: #102b21; color: var(--gold); box-shadow: 0 8px 24px rgba(0,0,0,.22); text-decoration: none; font-size: 20px; opacity: 0; visibility: hidden; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease, visibility .2s ease; }
+        .back-top-fab.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+        .toast { position: fixed; left: 50%; bottom: 24px; z-index: 250; transform: translate(-50%, 12px); padding: 12px 18px; border: 1px solid rgba(228,182,93,.3); border-radius: 999px; background: #102b21; color: #fff; box-shadow: 0 12px 32px rgba(0,0,0,.25); font-size: 12px; font-weight: 750; opacity: 0; visibility: hidden; transition: opacity .2s ease, transform .2s ease, visibility .2s ease; pointer-events: none; }
+        .toast.visible { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+
+        :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+        @media (max-width: 980px) {
+            .floating-order { right: 16px; bottom: max(18px, env(safe-area-inset-bottom)); min-height: 52px; padding-inline: 13px 16px; }
+            .back-top-fab { right: 17px; bottom: max(82px, calc(18px + env(safe-area-inset-bottom))); }
+            .hero-inner { grid-template-columns: .9fr 1.1fr; gap: 28px; min-height: 590px; }
+            .hero h1 { font-size: clamp(42px, 6vw, 61px); }
+            .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+            .product-media { height: 330px; }
         }
-
-        .product-info h3 {
-            font-size: 19px;
-            margin-bottom: 8px;
-        }
-
-        .product-info p {
-            color: #766b59;
-            font-size: 13px;
-            line-height: 1.6;
-        }
-
-        .price {
-            font-size: 23px;
-            font-weight: 900;
-            margin-top: 15px;
-        }
-
-        .price small {
-            font-size: 12px;
-            color: #766b59;
-            font-weight: normal;
-        }
-
-        .add-button {
-            width: 100%;
-            margin-top: 15px;
-            padding: 12px;
-            border: none;
-            border-radius: 9px;
-            background: #292319;
-            color: white;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .add-button:hover {
-            background: #e94d19;
-        }
-
-        .cart {
-    background: linear-gradient(135deg, #fff8e9, #ffe2b8);
-    margin: 0 7% 65px;
-    padding: 32px;
-    border-radius: 22px;
-    border: 1px solid #e8b66b;
-    box-shadow: 0 12px 35px rgba(95, 47, 16, 0.14);
-}
-
-        .cart h2 {
-            font-size: 28px;
-        }
-
-        #cart-items {
-            margin: 20px 0;
-            line-height: 2;
-        }
-
-        .cart-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 14px;
-    padding: 16px 18px;
-    margin: 12px 0;
-    background: rgba(255, 255, 255, 0.8);
-    border: 1px solid #f0d3a5;
-    border-radius: 14px;
-    box-shadow: 0 4px 12px rgba(95, 47, 16, 0.06);
-}
-
-        .cart-row button {
-width: 34px;
-height: 34px;
-margin: 0 4px;
-border: 1px solid #e8b66b;
-border-radius: 10px;
-background: #fff3dc;
-color: #713b17;
-font-size: 20px;
-font-weight: bold;
-cursor: pointer;
-transition: 0.2s;
-}
-
-.cart-row button:hover {
-background: #f3c477;
-transform: scale(1.08);
-}
-
-        .cart-total {
-            font-size: 23px;
-            font-weight: bold;
-            margin-top: 15px;
-        }
-
-        .whatsapp-button {
-            background: #168b51;
-        }
-
-        .whatsapp-button:hover {
-            background: #106d3e;
-        }
-
-        .story {
-            background: #292319;
-            color: white;
-            text-align: center;
-            padding: 65px 7%;
-        }
-
-        .story p {
-            max-width: 650px;
-            margin: 15px auto 0;
-            line-height: 1.8;
-            color: #e8ddc8;
-        }
-
-        footer {
-            background: #1c1812;
-            color: white;
-            text-align: center;
-            padding: 25px 15px;
-            font-size: 13px;
-            line-height: 2;
-        }
-
-        footer a {
-            color: #ffcf45;
-        }
-
-        @media (max-width: 600px) {
-            header {
-                padding: 18px 5%;
+        @media (max-width: 720px) {
+            .container { width: min(100% - 36px, 560px); }
+            .announcement { font-size: 9px; letter-spacing: .12em; }
+            .header-inner { min-height: 68px; }
+            .logo { font-size: 29px; }
+            .menu-toggle { display: grid; place-items: center; }
+            .nav-links {
+                position: absolute;
+                top: 100%; left: 0; right: 0;
+                display: none;
+                flex-direction: column;
+                align-items: stretch;
+                gap: 0;
+                padding: 8px 18px 17px;
+                border-bottom: 1px solid var(--line-dark);
+                background: rgba(5,20,16,.98);
             }
-
-            nav {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 12px;
-            }
-
-            nav a {
-                margin: 0;
-            }
-
-            .hero {
-                padding: 50px 6%;
-            }
-
-            .hero-art {
-                padding: 20px 5px;
-            }
-
-            .products {
-                padding: 50px 6%;
-            }
-
-            .cart {
-                margin: 0 6% 45px;
-                padding: 20px;
-            }
+            .nav-links.open { display: flex; }
+            .nav-links a { padding: 14px 5px; border-bottom: 1px solid rgba(255,255,255,.07); }
+            .nav-links .cart-link { justify-content: space-between; margin-top: 8px; padding: 12px; border: 1px solid var(--line-dark); }
+            .hero-inner { grid-template-columns: 1fr; gap: 32px; padding-block: 57px 42px; }
+            .hero-copy { padding: 0; }
+            .hero h1 { max-width: 560px; font-size: clamp(43px, 11vw, 64px); }
+            .hero-copy > p { font-size: 14px; }
+            .hero-visual-wrap { margin-inline: -2%; }
+            .hero-visual { aspect-ratio: 720 / 760; }
+            .hero-meta { gap: 13px; }
+            .promise-inner { min-height: 0; grid-template-columns: 1fr; padding-block: 9px; }
+            .promise-item { justify-content: flex-start; min-height: 43px; padding-inline: 3px; }
+            .promise-item + .promise-item { border-left: 0; border-top: 1px solid var(--line-dark); }
+            .products-section { padding: 68px 0 72px; }
+            .section-heading { display: block; margin-bottom: 26px; }
+            .section-heading p { margin-top: 13px; }
+            .product-media { height: 310px; }
+            .bulk-section { padding: 54px 0; }
+            .bulk-panel { grid-template-columns: 1fr; gap: 20px; }
+            .bulk-button { width: 100%; }
+            .cart-section { padding: 60px 0; }
+            .cart-panel { grid-template-columns: 1fr; gap: 23px; }
+            .cart-total-wrap { padding: 19px 0 0; border-left: 0; border-top: 1px solid var(--line-dark); }
+            .story-section { padding: 66px 0; }
+            .story-grid { grid-template-columns: 1fr; gap: 24px; }
+            .story-section h2 { max-width: 420px; }
+            .footer-main { align-items: flex-start; flex-direction: column; }
+            .footer-contact { text-align: left; }
+            .footer-bottom { flex-direction: column; gap: 8px; }
         }
-    .product-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    display: block;
-}
-   .hero-art img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 60%;
-    display: block;
-}
-</style>
+        @media (max-width: 480px) {
+            .container { width: calc(100% - 30px); }
+            .hero-actions { align-items: stretch; flex-direction: column; }
+            .hero-actions .btn { width: 100%; }
+            .hero-visual-wrap { margin-inline: -3%; }
+            .hero-visual { aspect-ratio: 720 / 760; }
+            .product-grid { grid-template-columns: 1fr; gap: 16px; }
+            .product-media { height: 350px; }
+            .product-card.family-card .product-media { height: 300px; }
+            .product-info { padding: 18px; }
+            .cart-subtitle { margin-left: 0; }
+            .cart-heading-row { align-items: flex-start; }
+            .clear-cart-button { padding: 8px 9px; font-size: 9px; }
+            .empty-cart { align-items: flex-start; flex-direction: column; }
+            .back-top-fab { right: 15px; bottom: 15px; }
+            .cart-row { align-items: flex-start; flex-direction: column; }
+            .cart-item-controls { align-self: flex-end; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+        }
+    </style>
 </head>
-
 <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div class="announcement">Premium banana chips <span aria-hidden="true">&nbsp;•&nbsp;</span> Three flavours, one serious crunch</div>
 
-<header>
-    <div class="logo">GRI<span>Bi</span>TE<span>®</span></div>
-
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#products">Our Products</a>
-        <a href="#story">Our Story</a>
-        <a href="#cart">My Cart 🛒 <span id="cart-count">0</span></a>
-    </nav>
-</header>
-
-<main>
-    <section class="hero" id="home">
-        <div class="hero-text">
-            <div class="tag">A LITTLE CRUNCH. A LOT OF HAPPINESS.</div>
-
-            <h1>Life's Better<br>With A <span>CRUNCH!</span></h1>
-
-            <p>
-                Meet your new favourite snack! Discover the delicious
-                crunch of GRiBiTE Banana Chips, available in flavours
-                made for every kind of craving.
-            </p>
-
-            <a href="#products" class="button">EXPLORE OUR SNACKS →</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="#home" aria-label="GRiBiTE home">GRiBiTE<sup>®</sup></a>
+            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="main-nav">☰</button>
+            <nav class="nav-links" id="main-nav" aria-label="Main navigation">
+                <a href="#home">Home</a>
+                <a href="#products">Our Products</a>
+                <a href="#story">Our Story</a>
+                <a href="#bulk-order">Bulk Orders</a>
+                <a class="cart-link" href="#cart">My Cart <span class="cart-count" id="cart-count">0</span></a>
+            </nav>
         </div>
+    </header>
 
-        <div class="hero-art" aria-label="Fresh green bananas">
-    <img src="images/green-bananas.png" alt="Fresh green bananas for GRiBiTE Banana Chips">
-</div>
-    </section>
-
-    <section class="features">
-        <div>🍌 Banana Chips</div>
-        <div>🌿 Made With Rice Bran Oil</div>
-        <div>🚫 No Palm Oil</div>
-        <div>💛 Big Crunch, Big Happiness</div>
-    </section>
-
-    <section class="products" id="products">
-        <div class="section-label">MADE FOR YOUR CRAVINGS</div>
-        <h2>Meet Your Crunch Buddies.</h2>
-        <p class="section-intro">
-            Three delicious flavours. One irresistible crunch.
-        </p>
-
-        <div class="product-grid">
-
-            <article class="product-card">
-                <div class="product-art peri">
-    <img src="images/peri-peri.jpeg" alt="GRiBiTE Peri Peri Banana Chips">
-    <span class="quantity-badge" id="badge-peri-peri" hidden>🛒 0</span>
-</div>
-                <div class="product-info">
-                    <h3>Peri Peri</h3>
-                    <p>For those who love a bold, spicy kick.</p>
-                    <div class="price">₹20 <small>/ small pack</small></div>
-                    <button class="add-button"
-                        onclick="addToCart('Peri Peri', 20)">
-                        ADD TO CART +
-                    </button>
+    <main id="main-content">
+        <section class="hero" id="home">
+            <div class="container hero-inner">
+                <div class="hero-copy">
+                    <div class="eyebrow">Premium banana chips</div>
+                    <h1>THREE FLAVOURS.<span>ONE SERIOUS CRUNCH.</span></h1>
+                    <p>Meet your new favourite snack. From a bold Peri Peri kick to classic Salt &amp; Pepper and refreshing Mint Pudina, find the GRiBiTE crunch made for your craving.</p>
+                    <div class="hero-actions">
+                        <a class="btn btn-primary" href="#products">Explore our flavours <span aria-hidden="true">→</span></a>
+                        <a class="btn btn-secondary" href="#story">Get to know GRiBiTE</a>
+                    </div>
+                    <div class="hero-meta">
+                        <span><i class="meta-dot" aria-hidden="true"></i> 3 flavour favourites</span>
+                        <span><i class="meta-dot" aria-hidden="true"></i> No palm oil</span>
+                    </div>
                 </div>
-            </article>
-
-            <article class="product-card">
-                <div class="product-art salt">
-    <img src="images/salt-pepper.jpeg" alt="GRiBiTE Salt and Pepper Banana Chips">
-</div>
-                <div class="product-info">
-                    <h3>Salt &amp; Pepper</h3>
-                    <p>A classic savoury flavour for snack time.</p>
-                    <div class="price">₹20 <small>/ small pack</small></div>
-                    <button class="add-button"
-                        onclick="addToCart('Salt & Pepper', 20)">
-                        ADD TO CART +
-                    </button>
+                <div class="hero-visual-wrap">
+                    <div class="hero-visual">
+                        <img src="images/hero-trio.webp" alt="GRiBiTE Peri Peri, Salt and Pepper, and Mint Pudina banana chips packets with crispy chips in front" fetchpriority="high">
+                    </div>
                 </div>
-            </article>
+            </div>
+        </section>
 
-            <article class="product-card">
-                <div class="product-art mint">
-    <img src="images/mint-pudina.jpeg" alt="GRiBiTE Mint Pudina Banana Chips">
-</div>
-                <div class="product-info">
-                    <h3>Mint Pudina</h3>
-                    <p>A refreshing twist on your favourite crunch.</p>
-                    <div class="price">₹20 <small>/ small pack</small></div>
-                    <button class="add-button"
-                        onclick="addToCart('Mint Pudina', 20)">
-                        ADD TO CART +
-                    </button>
+        <section class="promise-strip" aria-label="GRiBiTE product highlights">
+            <div class="container promise-inner">
+                <div class="promise-item"><span class="promise-icon" aria-hidden="true">✦</span> Made with rice bran oil</div>
+                <div class="promise-item"><span class="promise-icon" aria-hidden="true">✦</span> No palm oil</div>
+                <div class="promise-item"><span class="promise-icon" aria-hidden="true">✦</span> Three delicious flavours</div>
+            </div>
+        </section>
+
+        <section class="products-section" id="products">
+            <div class="container">
+                <div class="section-heading">
+                    <div>
+                        <div class="eyebrow">Choose your crunch</div>
+                        <h2>Pick your <span>favourite.</span></h2>
+                    </div>
+                    <p>One crunchy classic, three flavour moods. Find the pack that belongs in your snack break.</p>
                 </div>
-            </article>
 
-            <article class="product-card">
-                <div class="product-art family">
-    <img src="images/family-pack.jpeg" alt="GRiBiTE Family Pack Banana Chips">
-</div>
-                <div class="product-info">
-                    <h3>GRiBiTE Family Pack</h3>
-                    <p>400 g pack. Choose your favourite flavour.</p>
-                    <div class="price">₹299 <small>/ 400 g</small></div>
+                <div class="product-grid">
+                    <article class="product-card">
+                        <div class="product-media">
+                            <span class="flavour-tag">Bold &amp; spicy</span>
+                            <img src="images/peri-peri.webp" alt="GRiBiTE Peri Peri banana chips packet" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-kicker">Turn up the heat</div>
+                            <h3>Peri Peri</h3>
+                            <p>A bold, spicy kick for those who like their crunch with a little fire.</p>
+                            <div class="price-row"><span class="price">₹20</span><span class="price-note">Small pack</span></div>
+                            <div class="selected-quantity" id="quantity-peri-peri" hidden aria-live="polite">
+                                <span class="selected-label">Selected: <strong class="selected-value">0</strong> Packs</span>
+                                <span class="quantity-controls">
+                                    <button type="button" aria-label="Remove one Peri Peri pack" onclick="adjustProductQuantity('Peri Peri', -1)">−</button>
+                                    <span class="quantity-number" data-quantity-number>0</span>
+                                    <button type="button" aria-label="Add one Peri Peri pack" onclick="adjustProductQuantity('Peri Peri', 1)">+</button>
+                                </span>
+                            </div>
+                            <button class="add-button" type="button" onclick="addToCart('Peri Peri', 20)">Add to cart +</button>
+                        </div>
+                    </article>
 
-                    <label for="family-flavour">Choose flavour:</label>
-                    <select id="family-flavour"
-                        style="width:100%;padding:9px;margin-top:8px;">
-                        <option>Peri Peri</option>
-                        <option>Salt &amp; Pepper</option>
-                        <option>Mint Pudina</option>
-                    </select>
+                    <article class="product-card">
+                        <div class="product-media">
+                            <span class="flavour-tag">Savoury classic</span>
+                            <img src="images/salt-pepper.webp" alt="GRiBiTE Salt and Pepper banana chips packet" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-kicker">Keep it classic</div>
+                            <h3>Salt &amp; Pepper</h3>
+                            <p>A savoury favourite with the simple, satisfying taste of a classic.</p>
+                            <div class="price-row"><span class="price">₹20</span><span class="price-note">Small pack</span></div>
+                            <div class="selected-quantity" id="quantity-salt-pepper" hidden aria-live="polite">
+                                <span class="selected-label">Selected: <strong class="selected-value">0</strong> Packs</span>
+                                <span class="quantity-controls">
+                                    <button type="button" aria-label="Remove one Salt & Pepper pack" onclick="adjustProductQuantity('Salt & Pepper', -1)">−</button>
+                                    <span class="quantity-number" data-quantity-number>0</span>
+                                    <button type="button" aria-label="Add one Salt & Pepper pack" onclick="adjustProductQuantity('Salt & Pepper', 1)">+</button>
+                                </span>
+                            </div>
+                            <button class="add-button" type="button" onclick="addToCart('Salt & Pepper', 20)">Add to cart +</button>
+                        </div>
+                    </article>
 
-                    <button class="add-button"
-                        onclick="addFamilyPack()">
-                        ADD TO CART +
-                    </button>
+                    <article class="product-card">
+                        <div class="product-media">
+                            <span class="flavour-tag">Fresh &amp; minty</span>
+                            <img src="images/mint-pudina.webp" alt="GRiBiTE Mint Pudina banana chips packet" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-kicker">A refreshing twist</div>
+                            <h3>Mint Pudina</h3>
+                            <p>A refreshing minty twist for a different kind of crunch.</p>
+                            <div class="price-row"><span class="price">₹20</span><span class="price-note">Small pack</span></div>
+                            <div class="selected-quantity" id="quantity-mint-pudina" hidden aria-live="polite">
+                                <span class="selected-label">Selected: <strong class="selected-value">0</strong> Packs</span>
+                                <span class="quantity-controls">
+                                    <button type="button" aria-label="Remove one Mint Pudina pack" onclick="adjustProductQuantity('Mint Pudina', -1)">−</button>
+                                    <span class="quantity-number" data-quantity-number>0</span>
+                                    <button type="button" aria-label="Add one Mint Pudina pack" onclick="adjustProductQuantity('Mint Pudina', 1)">+</button>
+                                </span>
+                            </div>
+                            <button class="add-button" type="button" onclick="addToCart('Mint Pudina', 20)">Add to cart +</button>
+                        </div>
+                    </article>
+
+                    <article class="product-card family-card">
+                        <div class="product-media">
+                            <span class="flavour-tag">Made for sharing</span>
+                            <img src="images/family-pack.webp" alt="GRiBiTE banana chips flavours together" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-kicker">More crunch to share</div>
+                            <h3>GRiBiTE Family Pack</h3>
+                            <p>A 400 g pack. Choose the flavour you want to enjoy.</p>
+                            <div class="price-row"><span class="price">₹299</span><span class="price-note">400 g</span></div>
+                            <label class="flavour-select-label" for="family-flavour">Choose your flavour</label>
+                            <div class="flavour-select-wrap">
+                                <select class="flavour-select" id="family-flavour" aria-label="Choose Family Pack flavour">
+                                    <option value="Peri Peri">🌶️  Peri Peri</option>
+                                    <option value="Salt & Pepper">🧂  Salt &amp; Pepper</option>
+                                    <option value="Mint Pudina">🌿  Mint Pudina</option>
+                                </select>
+                            </div>
+                            <div class="selected-quantity" id="quantity-family-pack" hidden aria-live="polite">
+                                <span class="selected-label">Selected: <strong class="selected-value">0</strong> Packs</span>
+                                <span class="quantity-controls">
+                                    <button type="button" aria-label="Remove one family pack" onclick="adjustFamilyQuantity(-1)">−</button>
+                                    <span class="quantity-number" data-quantity-number>0</span>
+                                    <button type="button" aria-label="Add one family pack" onclick="addFamilyPack()">+</button>
+                                </span>
+                            </div>
+                            <button class="add-button" type="button" onclick="addFamilyPack()">Add family pack +</button>
+                        </div>
+                    </article>
                 </div>
-            </article>
+            </div>
+        </section>
 
+        <section class="bulk-section" id="bulk-order">
+            <div class="container">
+                <div class="bulk-panel">
+                    <div>
+                        <div class="eyebrow">Ordering for a group or business?</div>
+                        <h2>Need a bigger <span style="color:#a36d28">crunch?</span></h2>
+                        <p>Planning a larger order for an event, office, shop or celebration? Send us a bulk enquiry on WhatsApp and we’ll discuss flavour availability, quantities and pricing with you.</p>
+                    </div>
+                    <a class="btn bulk-button" href="https://wa.me/919753553540?text=Hi%20GRiBiTE!%20I%20would%20like%20to%20enquire%20about%20a%20bulk%20order." target="_blank" rel="noopener noreferrer">Enquire about bulk orders ↗</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="cart-section" id="cart">
+            <div class="container">
+                <div class="cart-panel">
+                    <div class="cart-main">
+                        <div class="cart-heading-row">
+                            <div class="cart-heading">
+                                <span class="cart-heading-icon" aria-hidden="true">▣</span>
+                                <h2>Your snack selection</h2>
+                            </div>
+                            <button class="clear-cart-button" id="clear-cart" type="button" onclick="clearCart()" disabled>Clear cart</button>
+                        </div>
+                        <p class="cart-subtitle">Review your picks before placing your order on WhatsApp.</p>
+                        <div id="cart-items" aria-live="polite"><div class="empty-cart"><span>Your cart is empty. Your crunch is waiting.</span><a href="#products">Explore flavours →</a></div></div>
+                    </div>
+                    <div class="cart-total-wrap">
+                        <div class="cart-total-label">Total packs selected</div>
+                        <div class="cart-total" style="font-size:27px"> <span id="cart-total-count">0</span> </div>
+                        <div class="cart-total-label" style="margin-top:13px">Product total</div>
+                        <div class="cart-total">₹<span id="cart-total">0</span></div>
+                        <button class="btn whatsapp-button" type="button" onclick="orderOnWhatsApp()">Order on WhatsApp <span aria-hidden="true">↗</span></button>
+                        <p class="cart-note">Availability, delivery charges and final amount will be confirmed on WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story-section" id="story">
+            <div class="container story-grid">
+                <div>
+                    <div class="eyebrow">A little about us</div>
+                    <h2>Good mood.<br><span>Great crunch.</span></h2>
+                </div>
+                <div class="story-copy">
+                    <p>At GRiBiTE, we believe a good snack should bring a little more joy to everyday moments. That is why our banana chips are presented with a choice of flavours for different moods, cravings and snack-time plans.</p>
+                    <p>Go bold with Peri Peri, keep it classic with Salt &amp; Pepper, or choose the refreshing taste of Mint Pudina. Whether it is a quick break, a movie-night bowl or something to share with family and friends, there is a flavour to make the moment more fun.</p>
+                    <p>From an easy-to-pick small pack to our 400 g Family Pack, GRiBiTE keeps the crunch close whenever snack time calls.</p>
+                    <div class="story-signoff">Pick your flavour. Enjoy the crunch.</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a class="logo" href="#home" aria-label="GRiBiTE home">GRiBiTE<sup>®</sup></a>
+                    <p>Three flavours. One serious crunch.</p>
+                </div>
+                <div class="footer-contact">
+                    <p>For product and order enquiries</p>
+                    <a href="https://wa.me/919753553540" target="_blank" rel="noopener noreferrer">WhatsApp: 97535 53540</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© <span id="current-year">2026</span> GRiBiTE. All rights reserved.</span>
+                <span>Designed &amp; developed by <strong>Nishtha Chouhan</strong></span>
+                <a href="#home">Back to top ↑</a>
+            </div>
         </div>
-    </section>
+    </footer>
+    <a class="floating-order" id="floating-order" href="#cart" aria-label="Order now, view your cart">
+        <span class="floating-order-icon" aria-hidden="true">🛒</span>
+        <span>ORDER NOW</span>
+        <span class="floating-order-count" id="floating-order-count">0</span>
+    </a>
+    <a class="back-top-fab" id="back-top-fab" href="#home" aria-label="Back to top">↑</a>
+    <div class="toast" id="site-toast" role="status" aria-live="polite"></div>
 
-    <section class="cart" id="cart">
-        <h2>🛒 Your Shopping Cart</h2>
-        <p>Check your selected snacks before ordering.</p>
+    <script>
+        "use strict";
 
-        <div id="cart-items">Your cart is empty. Let's fix that! 🍌</div>
+        const cart = [];
+        const cartItemsElement = document.getElementById("cart-items");
+        const cartCountElement = document.getElementById("cart-count");
+        const cartTotalElement = document.getElementById("cart-total");
+        let toastTimer;
 
-        <div class="cart-total">
-            Total: ₹<span id="cart-total">0</span>
-        </div>
-
-        <button class="button whatsapp-button"
-            onclick="orderOnWhatsApp()">
-            ORDER ON WHATSAPP 💚
-        </button>
-    </section>
-
-    <section class="story" id="story">
-        <div class="section-label">WELCOME TO OUR WORLD</div>
-        <h2>Crunch Into Happiness.</h2>
-        <p>
-            GRiBiTE brings together the joy of snacking and flavours
-            made for sharing. Find your favourite crunch and make
-            every snack break a little more exciting.
-        </p>
-    </section>
-</main>
-
-<footer>
-    <div class="logo">GRI<span>Bi</span>TE<span>®</span></div>
-    <p>Good snacks. Great moods. Unforgettable crunch.</p>
-    <p>For product and order enquiries:</p>
-    <p><a href="https://wa.me/919753553540">WhatsApp: 97535 53540</a></p>
-    <p>© 2026 GRiBiTE. All rights reserved.</p>
-</footer>
-
-<script>
-    const cart = [];
-
-    function addToCart(name, price) {
-        const existing = cart.find(item =>
-            item.name === name && item.price === price
-        );
-
-        if (existing) {
-            existing.quantity++;
-        } else {
-            cart.push({ name, price, quantity: 1 });
+        function showToast(message) {
+            const toast = document.getElementById("site-toast");
+            toast.textContent = message;
+            toast.classList.add("visible");
+            window.clearTimeout(toastTimer);
+            toastTimer = window.setTimeout(() => toast.classList.remove("visible"), 1900);
         }
 
-        renderCart();
-    }
-
-    function addFamilyPack() {
-        const flavour = document.getElementById('family-flavour').value;
-        addToCart('Family Pack - ' + flavour + ' (400 g)', 299);
-    }
-
-    function changeQuantity(index, change) {
-        cart[index].quantity += change;
-
-        if (cart[index].quantity <= 0) {
-            cart.splice(index, 1);
+        function clearCart() {
+            if (cart.length === 0) return;
+            if (!window.confirm("Are you sure you want to remove all items from your cart?")) return;
+            cart.length = 0;
+            renderCart();
+            showToast("Your cart has been cleared.");
         }
 
-        renderCart();
-    }
-
-    function renderCart() {
-        const itemsContainer = document.getElementById('cart-items');
-        const total = cart.reduce(
-            (sum, item) => sum + item.price * item.quantity, 0
-        );
-
-        const count = cart.reduce(
-            (sum, item) => sum + item.quantity, 0
-        );
-
-        document.getElementById('cart-total').textContent = total;
-        document.getElementById('cart-count').textContent = count;
-
-        if (cart.length === 0) {
-            itemsContainer.textContent =
-                "Your cart is empty. Let's fix that! 🍌";
-            return;
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name && item.price === price);
+            if (existingItem) existingItem.quantity += 1;
+            else cart.push({ name, price, quantity: 1 });
+            renderCart();
+            showToast(`${name} added to your cart`);
         }
 
-        itemsContainer.replaceChildren();
+        function addFamilyPack() {
+            const flavour = document.getElementById("family-flavour").value;
+            addToCart(`Family Pack - ${flavour} (400 g)`, 299);
+        }
 
-        cart.forEach((item, index) => {
-            const row = document.createElement('div');
-            row.className = 'cart-row';
+        function adjustProductQuantity(name, amount) {
+            const item = cart.find(entry => entry.name === name && entry.price === 20);
+            if (!item && amount > 0) addToCart(name, 20);
+            else if (item) changeQuantity(cart.indexOf(item), amount);
+        }
 
-            const name = document.createElement('span');
-            name.textContent =
-                `${item.name} × ${item.quantity} — ₹${item.price * item.quantity}`;
+        function adjustFamilyQuantity(amount) {
+            const flavour = document.getElementById("family-flavour").value;
+            const item = cart.find(entry => entry.name === `Family Pack - ${flavour} (400 g)` && entry.price === 299);
+            if (!item && amount > 0) addFamilyPack();
+            else if (item) changeQuantity(cart.indexOf(item), amount);
+        }
 
-            const controls = document.createElement('span');
+        function updateProductQuantityDisplays() {
+            const products = ["Peri Peri", "Salt & Pepper", "Mint Pudina"];
+            products.forEach(name => {
+                const item = cart.find(entry => entry.name === name && entry.price === 20);
+                const quantity = item ? item.quantity : 0;
+                const id = `quantity-${name.toLowerCase().replace(/ & /g, "-").replace(/ /g, "-")}`;
+                const display = document.getElementById(id);
+                if (!display) return;
+                display.hidden = quantity === 0;
+                display.querySelector(".selected-value").textContent = quantity;
+                display.querySelector("[data-quantity-number]").textContent = quantity;
+            });
+            const selectedFlavour = document.getElementById("family-flavour").value;
+            const familyItem = cart.find(entry => entry.name === `Family Pack - ${selectedFlavour} (400 g)` && entry.price === 299);
+            const familyQuantity = familyItem ? familyItem.quantity : 0;
+            const familyDisplay = document.getElementById("quantity-family-pack");
+            familyDisplay.hidden = familyQuantity === 0;
+            familyDisplay.querySelector(".selected-value").textContent = familyQuantity;
+            familyDisplay.querySelector("[data-quantity-number]").textContent = familyQuantity;
+        }
 
-            const minus = document.createElement('button');
-            minus.textContent = '−';
-            minus.setAttribute('aria-label', 'Decrease quantity');
-            minus.onclick = () => changeQuantity(index, -1);
+        function changeQuantity(index, amount) {
+            if (!cart[index]) return;
+            cart[index].quantity += amount;
+            if (cart[index].quantity <= 0) cart.splice(index, 1);
+            renderCart();
+        }
 
-            const plus = document.createElement('button');
-            plus.textContent = '+';
-            plus.setAttribute('aria-label', 'Increase quantity');
-            plus.onclick = () => changeQuantity(index, 1);
+        function renderCart() {
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartTotalElement.textContent = total.toLocaleString("en-IN");
+            cartCountElement.textContent = count;
+            document.getElementById("cart-total-count").textContent = count;
+            const floatingOrder = document.getElementById("floating-order");
+            document.getElementById("floating-order-count").textContent = count;
+            floatingOrder.classList.toggle("visible", count > 0);
+            floatingOrder.setAttribute("aria-label", count > 0 ? `Order now, ${count} packs in cart` : "Order now");
+            updateProductQuantityDisplays();
 
-            controls.append(minus, plus);
-            row.append(name, controls);
-            itemsContainer.append(row);
+            document.getElementById("clear-cart").disabled = cart.length === 0;
+            if (cart.length === 0) {
+                cartItemsElement.innerHTML = '<div class="empty-cart"><span>Your cart is empty. Your crunch is waiting.</span><a href="#products">Explore flavours →</a></div>';
+                return;
+            }
+
+            cartItemsElement.replaceChildren();
+            cart.forEach((item, index) => {
+                const row = document.createElement("div");
+                row.className = "cart-row";
+
+                const name = document.createElement("span");
+                name.className = "cart-item-name";
+                name.textContent = `${item.name} × ${item.quantity} — ₹${(item.price * item.quantity).toLocaleString("en-IN")}`;
+
+                const controls = document.createElement("div");
+                controls.className = "cart-item-controls";
+
+                const minus = document.createElement("button");
+                minus.type = "button";
+                minus.textContent = "−";
+                minus.setAttribute("aria-label", `Remove one ${item.name}`);
+                minus.addEventListener("click", () => changeQuantity(index, -1));
+
+                const plus = document.createElement("button");
+                plus.type = "button";
+                plus.textContent = "+";
+                plus.setAttribute("aria-label", `Add one ${item.name}`);
+                plus.addEventListener("click", () => changeQuantity(index, 1));
+
+                controls.append(minus, plus);
+                row.append(name, controls);
+                cartItemsElement.append(row);
+            });
+        }
+
+        function orderOnWhatsApp() {
+            if (cart.length === 0) {
+                alert("Please add at least one product to your cart first.");
+                return;
+            }
+
+            const total = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+            const messageLines = [
+                "Hi GRiBiTE! 🍌 I would like to place an order:",
+                "",
+                ...cart.map(item => `${item.name} × ${item.quantity} = ₹${item.price * item.quantity}`),
+                "",
+                `Product total: ₹${total}`,
+                "Please confirm availability, delivery charges and the final amount."
+            ];
+            const whatsappUrl = `https://wa.me/919753553540?text=${encodeURIComponent(messageLines.join("\n"))}`;
+            window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+        }
+
+        const menuToggle = document.getElementById("menu-toggle");
+        const mainNav = document.getElementById("main-nav");
+        menuToggle.addEventListener("click", () => {
+            const isOpen = mainNav.classList.toggle("open");
+            menuToggle.setAttribute("aria-expanded", String(isOpen));
+            menuToggle.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+            menuToggle.textContent = isOpen ? "×" : "☰";
         });
-    }
-
-    function orderOnWhatsApp() {
-        if (cart.length === 0) {
-            alert('Please add at least one product to your cart!');
-            return;
-        }
-
-        const total = cart.reduce(
-            (sum, item) => sum + item.price * item.quantity, 0
-        );
-
-        let message = 'Hi GRiBiTE! 🍌 I would like to place an order:\\n\\n';
-
-        cart.forEach(item => {
-            message += `${item.name} × ${item.quantity} = ₹${item.price * item.quantity}\\n`;
+        mainNav.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                mainNav.classList.remove("open");
+                menuToggle.setAttribute("aria-expanded", "false");
+                menuToggle.setAttribute("aria-label", "Open navigation");
+                menuToggle.textContent = "☰";
+            });
         });
 
-        message += `\\nProduct total: ₹${total}`;
-        message += '\\nPlease confirm availability, delivery charges and the final amount.';
-
-        const url =
-            'https://wa.me/919753553540?text=' +
-            encodeURIComponent(message);
-
-        window.open(url, '_blank');
-    }
-</script>
-
+        document.getElementById("family-flavour").addEventListener("change", updateProductQuantityDisplays);
+        document.getElementById("current-year").textContent = new Date().getFullYear();
+        const backTop = document.getElementById("back-top-fab");
+        window.addEventListener("scroll", () => backTop.classList.toggle("visible", window.scrollY > 520), { passive: true });
+        renderCart();
+    </script>
 </body>
 </html>
